@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boulangerie Chenaux — Châtel-Saint-Denis</title>
+<meta name="description" content="Boulangerie-pâtisserie artisanale au cœur de Châtel-Saint-Denis. Pain au levain, cuchaule, taillés aux greubons et viennoiseries cuites chaque matin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eef1ea;
+    --paper-deep:#e3e8de;
+    --ink:#1c2b22;
+    --ink-soft:#48584c;
+    --green:#1f3a2e;
+    --green-soft:#33503f;
+    --cranberry:#b1273c;
+    --cranberry-deep:#8e1d30;
+    --wheat:#d9a73b;
+    --line:rgba(28,43,34,0.14);
+    --radius:2px;
+    --maxw:1280px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  /* ===================== HEADER ===================== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(238,241,234,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 6vw;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+
+  .logo{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:-0.01em;
+  }
+
+  .logo span{
+    font-weight:400;
+    font-size:0.7rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.92rem;
+  }
+
+  .nav-links a{
+    position:relative;
+    padding-bottom:4px;
+  }
+
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; right:100%; bottom:0;
+    height:1px;
+    background:var(--cranberry);
+    transition:right .25s ease;
+  }
+
+  .nav-links a:hover::after{ right:0; }
+
+  .nav-cta{
+    display:none;
+  }
+
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:4px;
+  }
+  .burger span{
+    width:24px;height:2px;background:var(--ink);display:block;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:4vw;
+    padding:9vh 6vw 10vh;
+    max-width:var(--maxw);
+    margin:0 auto;
+    overflow:hidden;
+  }
+
+  .hero-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:0.78rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--green-soft);
+    margin-bottom:28px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:34px;height:1px;background:var(--cranberry);
+    display:block;
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.04;
+    margin-bottom:28px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--cranberry);
+  }
+
+  .hero p.lead{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:34ch;
+    margin-bottom:40px;
+  }
+
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    align-items:center;
+    margin-bottom:48px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:15px 30px;
+    border-radius:var(--radius);
+    border:1px solid var(--ink);
+    transition:transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .btn-solid{
+    background:var(--green);
+    color:var(--paper);
+    border-color:var(--green);
+  }
+  .btn-solid:hover{
+    background:var(--cranberry);
+    border-color:var(--cranberry);
+    transform:translateY(-1px);
+  }
+  .btn-solid:active{ transform:translateY(0) scale(0.98); }
+
+  .btn-ghost{
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  .btn-ghost:hover{
+    border-color:var(--ink);
+    transform:translateY(-1px);
+  }
+  .btn-ghost:active{ transform:translateY(0) scale(0.98); }
+
+  .hero-meta{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{ font-size:0.85rem; }
+  .hero-meta .meta-label{
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.68rem;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  /* hero illustration */
+  .hero-art{
+    position:relative;
+    aspect-ratio:1/1.05;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-art svg{ width:100%; height:100%; }
+
+  /* photo frames */
+  .photo-frame{
+    position:relative;
+    overflow:hidden;
+    background:var(--paper-deep);
+  }
+  .photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.04);
+    transition:transform 1.4s cubic-bezier(.16,1,.3,1), filter .6s ease;
+    filter:saturate(0.96);
+  }
+  .photo-frame:hover img{
+    transform:scale(1.1);
+  }
+
+  .hero-photo{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1.05;
+    border:1px solid var(--line);
+    animation:photo-in 1s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hero-photo img{ animation:photo-zoom-out 1.6s cubic-bezier(.16,1,.3,1) both; }
+
+  @keyframes photo-in{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes photo-zoom-out{
+    from{ transform:scale(1.18); }
+    to{ transform:scale(1.04); }
+  }
+
+  .hero-crumb{
+    position:absolute;
+    z-index:2;
+    pointer-events:none;
+  }
+  .hero-crumb svg{ width:100%; height:100%; display:block; }
+  .crumb-1{
+    top:-26px; right:-22px;
+    width:78px; height:78px;
+    animation:float-rotate 9s ease-in-out infinite;
+  }
+  .crumb-2{
+    bottom:14%; left:-30px;
+    width:54px; height:54px;
+    animation:float-rotate 7s ease-in-out infinite reverse;
+  }
+  @keyframes float-rotate{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-14px) rotate(8deg); }
+  }
+
+  .hero-tag{
+    position:absolute;
+    bottom:6%;
+    left:0;
+    background:var(--green);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 14px 30px -16px rgba(31,58,46,0.6);
+  }
+  .hero-tag .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--wheat);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.45; transform:scale(0.78); }
+  }
+
+  /* ===================== reveal ===================== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ===================== SECTION GENERIC ===================== */
+  section{
+    padding:7vh 6vw;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:4vw;
+    align-items:end;
+    margin-bottom:60px;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--cranberry);
+    margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 4vw, 3rem);
+    line-height:1.08;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    max-width:48ch;
+  }
+
+  /* ===================== STORY ===================== */
+  .story{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:6vw;
+    align-items:center;
+    padding-top:0;
+  }
+
+  .story-art{
+    position:relative;
+  }
+  .story-art svg{ width:100%; height:auto; }
+
+  .story-photo{
+    position:relative;
+    width:100%;
+    aspect-ratio:3/4;
+    border:1px solid var(--line);
+  }
+
+  .story-badge{
+    position:absolute;
+    bottom:-28px;
+    right:-28px;
+    width:130px;
+    height:150px;
+    background:var(--green);
+    padding:14px;
+    box-shadow:0 18px 40px -20px rgba(31,58,46,0.55);
+    animation:badge-in 0.9s cubic-bezier(.16,1,.3,1) both;
+    animation-delay:.3s;
+  }
+  .story-badge svg{ width:100%; height:100%; display:block; }
+  @keyframes badge-in{
+    from{ opacity:0; transform:translateY(20px) rotate(-4deg); }
+    to{ opacity:1; transform:translateY(0) rotate(0deg); }
+  }
+
+  .story-figures{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    margin-top:48px;
+    border:1px solid var(--line);
+  }
+  .story-figures div{
+    background:var(--paper);
+    padding:24px 18px;
+  }
+  .story-figures .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:2.1rem;
+    font-weight:700;
+    color:var(--green);
+    display:block;
+    margin-bottom:6px;
+  }
+  .story-figures .lab{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+  }
+
+  .story p{
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    max-width:54ch;
+  }
+  .story p:last-of-type{ margin-bottom:0; }
+  .story .signature{
+    margin-top:32px;
+    font-family:'Space Grotesk', sans-serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--green);
+  }
+
+  /* ===================== SPECIALITES ===================== */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .menu-grid .menu-item, .menu-grid .menu-feature{
+    transition-delay:calc(var(--i, 0) * 80ms);
+  }
+  .menu-item{
+    background:var(--paper);
+    padding:38px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    transition:background .25s ease;
+  }
+  .menu-item:hover{ background:var(--paper-deep); }
+
+  .menu-item .icon{
+    width:46px;height:46px;
+    color:var(--green);
+  }
+  .menu-item .icon svg{ width:100%; height:100%; }
+
+  .menu-item h3{
+    font-size:1.18rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+  }
+  .menu-item h3 .price{
+    font-family:'Work Sans', sans-serif;
+    font-weight:500;
+    font-size:0.95rem;
+    color:var(--cranberry);
+    white-space:nowrap;
+  }
+  .menu-item p{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
+  .menu-item .badge{
+    align-self:flex-start;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--green-soft);
+    border:1px solid var(--line);
+    padding:5px 10px;
+  }
+
+  .menu-feature{
+    grid-column:span 1;
+    background:var(--green);
+    color:var(--paper);
+    padding:38px 32px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .menu-feature h3{ color:var(--paper); font-size:1.4rem; line-height:1.25; margin-bottom:14px; }
+  .menu-feature p{ color:#cfe0d6; font-size:0.92rem; margin-bottom:24px; }
+  .menu-feature a{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.9rem;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--wheat);
+  }
+  .menu-feature a svg{ width:16px; height:16px; transition:transform .2s ease; }
+  .menu-feature a:hover svg{ transform:translateX(4px); }
+
+  /* ===================== PLANNING ===================== */
+  .planning{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:6vw;
+    align-items:start;
+  }
+  .planning-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  .planning-table th{
+    text-align:left;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:0 0 14px;
+    border-bottom:1px solid var(--ink);
+  }
+  .planning-table td{
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .planning-table td:first-child{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    white-space:nowrap;
+    padding-right:24px;
+    width:120px;
+  }
+  .planning-table .tag{
+    display:inline-block;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    padding:5px 11px;
+    margin:0 8px 8px 0;
+  }
+  .planning-table .tag.special{
+    color:var(--cranberry-deep);
+    border-color:rgba(177,39,60,0.25);
+    background:rgba(177,39,60,0.06);
+  }
+
+  .planning-note{
+    margin-top:28px;
+    padding:22px 24px;
+    border-left:2px solid var(--wheat);
+    background:var(--paper-deep);
+    font-size:0.9rem;
+    color:var(--ink-soft);
+  }
+  .planning-note strong{ color:var(--ink); }
+
+  .quote-block{
+    margin-top:0;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.4rem, 2.6vw, 2rem);
+    line-height:1.35;
+    color:var(--green);
+    margin-bottom:34px;
+  }
+  .quote-block .q-mark{ color:var(--cranberry); }
+  .quote-attr{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+
+  /* ===================== VISITE / MAP ===================== */
+  .visit{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:60px;
+  }
+  .visit-info{
+    background:var(--green);
+    color:var(--paper);
+    padding:50px 6%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:34px;
+  }
+  .visit-info h3{
+    color:var(--paper);
+    font-size:1.8rem;
+    margin-bottom:0;
+  }
+  .visit-block .lab{
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--wheat);
+    margin-bottom:8px;
+  }
+  .visit-block .val{
+    font-size:1.02rem;
+    color:#dfe9e3;
+  }
+  .visit-block .val a{ text-decoration:underline; text-decoration-color:var(--wheat); }
+
+  .visit-hours{ display:grid; grid-template-columns:auto 1fr; gap:6px 24px; font-size:0.92rem; }
+  .visit-hours .d{ color:#cfe0d6; }
+  .visit-hours .h{ text-align:right; font-weight:500; }
+  .visit-hours .closed{ color:var(--wheat); }
+
+  .map-frame{
+    position:relative;
+    background:var(--paper-deep);
+    min-height:420px;
+  }
+  .map-frame iframe{
+    width:100%; height:100%;
+    border:0;
+    position:absolute; inset:0;
+    filter:saturate(0.85) contrast(1.02);
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    border-top:1px solid var(--line);
+    margin-top:4vh;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:5vw;
+    padding:8vh 6vw 5vh;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .footer-grid h4{
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .footer-grid ul{ list-style:none; display:flex; flex-direction:column; gap:10px; font-size:0.92rem; }
+  .footer-grid a:hover{ color:var(--cranberry); }
+  .footer-brand .logo{ margin-bottom:18px; }
+  .footer-brand p{ color:var(--ink-soft); font-size:0.9rem; max-width:32ch; }
+
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding:24px 6vw;
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  .footer-bottom a{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); transition:color .2s ease; }
+  .footer-bottom a:hover{ color:var(--cranberry); text-decoration-color:var(--cranberry); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px){
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+
+    .hero{
+      grid-template-columns:1fr;
+      padding-top:6vh;
+    }
+    .hero-art{ order:-1; max-width:280px; margin:0 auto 20px; }
+
+    .section-head{ grid-template-columns:1fr; gap:18px; }
+
+    .story{ grid-template-columns:1fr; }
+    .story-art{ max-width:280px; margin:0 auto; }
+    .story-figures{ grid-template-columns:1fr; }
+
+    .menu-grid{ grid-template-columns:1fr; }
+
+    .planning{ grid-template-columns:1fr; gap:40px; }
+    .planning-table td:first-child{ width:90px; }
+
+    .visit{ grid-template-columns:1fr; }
+    .map-frame{ min-height:320px; }
+
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:36px 24px; }
+    .footer-brand{ grid-column:span 2; }
+  }
+
+  @media (max-width:560px){
+    .footer-grid{ grid-template-columns:1fr; }
+    .footer-brand{ grid-column:span 1; }
+    .hero-meta{ gap:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Chenaux <span>Boulangerie · Pâtisserie</span></a>
+    <nav class="nav-links">
+      <a href="#specialites">Spécialités</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#planning">Au four cette semaine</a>
+      <a href="#visite">Nous trouver</a>
+    </nav>
+    <button class="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Châtel-Saint-Denis, Rue du Bourg</div>
+      <h1>Le pain se fait <em>la veille</em>, le levain depuis 1962.</h1>
+      <p class="lead">Une boulangerie de quartier au pied des Préalpes, où le four à bois tourne dès 4 heures et où le pain de seigle se vend encore au poids.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#specialites">Voir ce qu'il y a au four</a>
+        <a class="btn btn-ghost" href="#visite">Horaires &amp; adresse</a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <div class="meta-label">Ouvert</div>
+          Mardi – samedi, 6h15
+        </div>
+        <div>
+          <div class="meta-label">Four</div>
+          Bois, chauffé chaque nuit
+        </div>
+        <div>
+          <div class="meta-label">Quartier</div>
+          À deux pas de la Tour
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-photo photo-frame">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panier%20de%20pains%20au%20chocolat.jpg" alt="Panier de pains au chocolat et viennoiseries fraîchement sorties du four">
+      </div>
+      <div class="hero-crumb crumb-1">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="var(--paper)" stroke="var(--line)"/>
+          <path d="M12 30c0-8 6-14 12-14s12 6 12 14c0 4-3 6-6 6H18c-3 0-6-2-6-6Z" stroke="var(--green)" stroke-width="2"/>
+          <path d="M16 24h16M14 29h20" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="hero-crumb crumb-2">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="var(--green)"/>
+          <path d="M10 30c4-12 24-16 30-2 -6 1-12 4-16 9 -3-4-8-6-14-7Z" fill="var(--wheat)"/>
+        </svg>
+      </div>
+      <div class="hero-tag"><span class="dot"></span> Cuisson du matin — encore tiède</div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTOIRE ===================== -->
+  <section id="histoire" class="story reveal">
+    <div class="story-art">
+      <div class="story-photo photo-frame">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wood%20Fired%20Oven.jpg" alt="Four à bois traditionnel utilisé pour la cuisson du pain">
+      </div>
+    </div>
+    <div>
+      <div class="section-num">Notre histoire</div>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.8rem); margin-bottom:24px; line-height:1.15;">Trois générations, un seul four à bois.</h2>
+      <p>En 1962, Marcel Chenaux reprend une petite échoppe de la Rue du Bourg, à deux minutes de la Tour. Le four à bois qu'il fait construire cette année-là chauffe encore aujourd'hui, presque tous les matins, sauf les dimanches et les lundis.</p>
+      <p>Sa fille Anne-Claude a appris le métier derrière le comptoir avant de passer côté pétrin. Aujourd'hui, c'est son fils Julien qui ouvre la boutique à 6h15, avec la même recette de levain — nourri chaque jour depuis plus de soixante ans, sans jamais avoir été jeté.</p>
+      <p>On travaille des farines de meuniers de la Veveyse et du Pays-d'Enhaut, et on suit le calendrier des fêtes fribourgeoises : cuchaule pour la Bénichon, tresses pour les dimanches, taillés aux greubons quand le boucher du village fait sa fournée de saindoux.</p>
+      <div class="signature">— Julien Chenaux, boulanger</div>
+
+      <div class="story-figures">
+        <div>
+          <span class="num">62</span>
+          <span class="lab">Ans de levain</span>
+        </div>
+        <div>
+          <span class="num">04h</span>
+          <span class="lab">Allumage du four</span>
+        </div>
+        <div>
+          <span class="num">3</span>
+          <span class="lab">Générations Chenaux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPECIALITES ===================== -->
+  <section id="specialites" class="reveal">
+    <div class="section-head">
+      <div>
+        <div class="section-num">Spécialités</div>
+        <h2>Ce qui sort du four</h2>
+      </div>
+      <p>Les pains de tous les jours et les spécialités du canton, préparées selon le calendrier — et selon ce que le levain veut bien donner ce matin-là.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-item">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 28c0-10 7-18 16-18s16 8 16 18c0 6-4 9-8 9H16c-4 0-8-3-8-9Z" stroke="currentColor" stroke-width="2"/><path d="M14 22h20M12 28h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Pain de seigle au levain <span class="price">7.50 / kg</span></h3>
+        <p>Croûte épaisse, mie dense, cuit en grosses miches sur la sole du four à bois. Se vend encore à la coupe, au poids.</p>
+        <span class="badge">Tous les jours</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/><path d="M14 20c6-4 14-4 20 0M12 27c7-3 17-3 24 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Cuchaule au safran <span class="price">6.80</span></h3>
+        <p>La brioche traditionnelle de la Bénichon, parfumée au safran de Mund, à déguster avec de la moutarde de Bénichon.</p>
+        <span class="badge special">Saison Bénichon</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 30c0-12 8-20 14-20s14 8 14 20" stroke="currentColor" stroke-width="2"/><path d="M8 30h32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 30v6M24 30v6M32 30v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Taillé aux greubons <span class="price">3.20</span></h3>
+        <p>Pâte feuilletée salée garnie de greubons (résidus de saindoux), une spécialité fribourgeoise qu'on prépare le vendredi.</p>
+        <span class="badge">Vendredi &amp; samedi</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 6v8M24 34v8M6 24h8M34 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Tresse du dimanche <span class="price">5.50</span></h3>
+        <p>Tressée à la main chaque samedi soir pour être livrée fraîche le dimanche matin. Réservation recommandée le vendredi.</p>
+        <span class="badge">Sur commande</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="28" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 22h28M18 14v20M30 14v20" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h3>Gâteau du Vully <span class="price">22.– / plaque</span></h3>
+        <p>Pâte briochée garnie de crème double de la Gruyère et de sucre, cuite en plaque le samedi matin pour le marché.</p>
+        <span class="badge">Samedi matin</span>
+      </div>
+
+      <div class="menu-feature">
+        <div>
+          <h3>Le pain du mardi : sans levure, sans pétrin électrique.</h3>
+          <p>Une fournée limitée, façonnée à la main et cuite à basse température sur la pierre. Souvent épuisée avant 9h — on ne le met jamais de côté.</p>
+        </div>
+        <a href="#planning">Voir le planning de la semaine
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== PLANNING ===================== -->
+  <section id="planning" class="reveal">
+    <div class="planning">
+      <div>
+        <div class="quote-block">
+          <span class="q-mark">«</span> On ne fait pas de tout, tous les jours — sinon on ne ferait rien correctement. <span class="q-mark">»</span>
+        </div>
+        <div class="quote-attr">Anne-Claude Chenaux, 38 ans de comptoir</div>
+
+        <div class="planning-note">
+          <strong>Astuce locale :</strong> le pain de seigle du mercredi part vite — les habitués du marché de Châtel passent en général avant 8h.
+        </div>
+      </div>
+
+      <div>
+        <table class="planning-table">
+          <thead>
+            <tr><th>Jour</th><th>Au four ce jour-là</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mardi</td>
+              <td>
+                <span class="tag">Pain de campagne</span>
+                <span class="tag special">Pain du mardi (édition limitée)</span>
+                <span class="tag">Croissants</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Mercredi</td>
+              <td>
+                <span class="tag">Pain de seigle</span>
+                <span class="tag">Pain complet</span>
+                <span class="tag">Petits pains</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Jeudi</td>
+              <td>
+                <span class="tag">Pain de campagne</span>
+                <span class="tag">Zopf</span>
+                <span class="tag">Pains aux noix</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Vendredi</td>
+              <td>
+                <span class="tag special">Taillés aux greubons</span>
+                <span class="tag">Pain de seigle</span>
+                <span class="tag">Tresses (commande)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Samedi</td>
+              <td>
+                <span class="tag special">Gâteau du Vully</span>
+                <span class="tag special">Taillés aux greubons</span>
+                <span class="tag">Pain de campagne</span>
+                <span class="tag">Toute la gamme viennoiserie</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Dim. / Lun.</td>
+              <td><span class="tag closed">Fermé — le four refroidit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISITE ===================== -->
+  <section id="visite" class="reveal">
+    <div class="section-head" style="border-bottom:none; margin-bottom:0;">
+      <div>
+        <div class="section-num">Nous trouver</div>
+        <h2>À deux pas de la Tour</h2>
+      </div>
+      <p>La boutique se trouve dans la Vieille Ville de Châtel-Saint-Denis, sur le chemin du marché du samedi. Quelques places de parc dans la cour, et l'arrêt de bus « Châtel-St-Denis, Place » à 3 minutes à pied.</p>
+    </div>
+
+    <div class="visit">
+      <div class="visit-info">
+        <h3>Boulangerie Chenaux</h3>
+
+        <div class="visit-block">
+          <div class="lab">Adresse</div>
+          <div class="val">Rue du Bourg 14<br>1618 Châtel-Saint-Denis<br>Fribourg, Suisse</div>
+        </div>
+
+        <div class="visit-block">
+          <div class="lab">Horaires</div>
+          <div class="visit-hours">
+            <div class="d">Mardi – vendredi</div><div class="h">6h15 – 18h30</div>
+            <div class="d">Samedi</div><div class="h">6h15 – 17h00</div>
+            <div class="d">Dimanche – lundi</div><div class="h closed">Fermé</div>
+          </div>
+        </div>
+
+        <div class="visit-block">
+          <div class="lab">Contact</div>
+          <div class="val"><a href="tel:+41213330000">021 333 00 00</a><br><a href="mailto:bonjour@boulangerie-chenaux.ch">bonjour@boulangerie-chenaux.ch</a></div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          loading="lazy"
+          title="Carte — Rue du Bourg, Châtel-Saint-Denis"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=6.8650%2C46.5180%2C6.8780%2C46.5260&layer=mapnik&marker=46.5219%2C6.8715">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#top">Chenaux <span>Boulangerie · Pâtisserie</span></a>
+      <p>Rue du Bourg 14, 1618 Châtel-Saint-Denis — au pain depuis 1962, du mardi au samedi.</p>
+    </div>
+    <div>
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="#specialites">Spécialités</a></li>
+        <li><a href="#planning">Planning de la semaine</a></li>
+        <li><a href="#histoire">Notre histoire</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pratique</h4>
+      <ul>
+        <li><a href="#visite">Horaires &amp; accès</a></li>
+        <li><a href="tel:+41213330000">021 333 00 00</a></li>
+        <li><a href="mailto:bonjour@boulangerie-chenaux.ch">Écrire un mot</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Commandes</h4>
+      <ul>
+        <li>Tresses du dimanche : avant vendredi 17h</li>
+        <li>Gâteaux d'anniversaire : 48h à l'avance</li>
+        <li>Pain sans gluten : sur demande, mercredi</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Boulangerie Chenaux, Châtel-Saint-Denis</span>
+    <span>Four à bois — pain façonné à la main</span>
+    <span>Site créé par <a href="https://www.webpresta.ch/" target="_blank" rel="noopener">WebPresta.ch</a></span>
+  </div>
+</footer>
+
+<script>
+  // Burger menu toggle
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '100%';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'var(--paper)';
+    navLinks.style.padding = '20px 6vw';
+    navLinks.style.borderBottom = '1px solid var(--line)';
+    navLinks.style.gap = '16px';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
